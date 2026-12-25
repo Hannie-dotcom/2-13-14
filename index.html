@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dokkai Mondai 55+ N2 - 問題II Trung văn (Bài 13–14)</title>
+  <style>
+    :root {
+      --pink-dark: #c95679;
+      --pink-mid: #e28da7;
+      --pink-soft: #fff0f4;
+      --pink-border: #f3cdd9;
+      --text-main: #2f2327;
+      --text-sub: #7a5f68;
+      --ok-bg: #e8f8ee;
+      --ok-border: #2f9e5b;
+      --ok-text: #1c5c36;
+      --err-bg: #fdeaea;
+      --err-border: #d94848;
+      --err-text: #7d2323;
+      --reading-size: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 228, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(248, 187, 208, 0.85) 0%, transparent 45%),
+        linear-gradient(135deg, #fde2e9 0%, #f8d4e0 50%, #f5e1ea 100%);
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      background: linear-gradient(135deg, #ffc2d4 0%, #ff9ebb 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.75; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(55px); opacity: 0.15; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 26px;
+      padding: 26px 30px 30px;
+      box-shadow: 0 20px 50px rgba(201, 86, 121, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #f4d5df;
+      margin-bottom: 18px;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 800; color: var(--pink-dark); display: flex; align-items: center; gap: 8px; }
+    .brand-sub { font-size: 13px; color: var(--text-sub); font-weight: 600; margin-top: 2px; }
+
+    .toolbar { display: flex; align-items: center; gap: 8px; }
+    .tool-btn { border: 1.5px solid var(--pink-border); background: var(--pink-soft); color: var(--pink-dark); font-weight: 700; font-size: 14px; padding: 7px 12px; border-radius: 10px; cursor: pointer; transition: all 0.18s; }
+    .tool-btn:hover { background: #ffe2ea; }
+
+    .nav-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+    .tab-btn { border: none; border-radius: 14px; padding: 12px 10px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); transition: all 0.2s; }
+    .tab-btn.active { background: var(--pink-dark); color: #fff; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.28); }
+    .tab-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .passage-card { background: #fff9fb; border: 1.5px solid var(--pink-border); border-left: 6px solid var(--pink-dark); border-radius: 18px; padding: 22px 24px; margin-bottom: 20px; }
+    .passage-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-block; background: var(--pink-dark); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .source-text { font-size: 13px; color: var(--text-sub); font-style: italic; }
+
+    .paragraph-block { margin-bottom: 14px; }
+    .paragraph-block:last-child { margin-bottom: 0; }
+    .jp-text { font-size: var(--reading-size); line-height: 1.9; color: #24191c; }
+
+    .vi-trans { display: none; margin-top: 8px; padding: 10px 14px; background: #fff0f4; border-radius: 10px; font-size: calc(var(--reading-size) - 2.5px); line-height: 1.6; color: #5d3e48; border-left: 3px solid var(--pink-mid); }
+    .vi-trans.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .notes-box { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #e7bdcc; font-size: 13.5px; color: var(--text-sub); line-height: 1.6; }
+
+    .question-card { background: #fff; border: 1.5px solid #f0d7e0; border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
+    .q-title { font-size: calc(var(--reading-size) - 1px); font-weight: 800; color: var(--pink-dark); margin-bottom: 4px; }
+    .q-vi { font-size: 14px; color: var(--text-sub); margin-bottom: 12px; display: none; }
+    .q-vi.show { display: block; }
+
+    .options-grid { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #ebd0da; background: #fff; font-size: calc(var(--reading-size) - 2px); line-height: 1.5; color: var(--text-main); cursor: pointer; transition: all 0.18s; display: flex; gap: 10px; align-items: flex-start; }
+    .opt-num { font-weight: 800; color: var(--pink-dark); min-width: 22px; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--pink-dark); background: #fff6f9; transform: translateY(-1px); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .opt-btn.correct .opt-num { color: var(--ok-text); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .opt-btn.wrong .opt-num { color: var(--err-text); }
+
+    .q-exp-box { display: none; margin-top: 10px; padding: 10px 14px; background: #fff9fb; border-left: 3px solid var(--pink-dark); border-radius: 8px; font-size: 14.5px; line-height: 1.6; color: #4b363d; }
+    .q-exp-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .toggle-btn { flex: 1; min-width: 170px; border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); border: 1.5px solid var(--pink-border); transition: all 0.18s; }
+    .toggle-btn.active { background: var(--pink-dark); color: #fff; border-color: var(--pink-dark); }
+    .toggle-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .panel { display: none; background: #fff9fb; border: 1.5px dashed #e5b3c4; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; font-size: 15px; line-height: 1.65; }
+    .panel.show { display: block; animation: fadeIn 0.25s ease; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--pink-dark); margin-bottom: 10px; }
+
+    table.vocab-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    table.vocab-table th, table.vocab-table td { padding: 9px 10px; border-bottom: 1px solid #f2d5df; text-align: left; }
+    table.vocab-table th { background: #ffe9f0; color: var(--pink-dark); font-weight: 800; }
+    .hv-tag { font-size: 12px; font-weight: 700; color: var(--pink-dark); background: #fff0f4; padding: 2px 7px; border-radius: 6px; }
+
+    .footer-nav { display: flex; justify-content: space-between; margin-top: 10px; gap: 10px; }
+    .nav-step-btn { border: none; background: var(--pink-dark); color: #fff; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s; }
+    .nav-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-step-btn:hover:not(:disabled) { background: #b44668; }
+
+    .finish-screen { display: none; text-align: center; padding: 40px 24px; background: #fff9fb; border: 1.5px solid var(--pink-border); border-radius: 22px; margin: 10px 0 18px; animation: fadeIn 0.35s ease; }
+    .finish-screen.show { display: block; }
+    .finish-icon { font-size: 60px; margin-bottom: 12px; }
+    .finish-title { font-size: 26px; font-weight: 800; color: var(--pink-dark); margin-bottom: 12px; }
+    .finish-score { display: inline-block; font-size: 19px; font-weight: 800; color: var(--ok-text); background: var(--ok-bg); border: 1.5px solid var(--ok-border); padding: 8px 22px; border-radius: 999px; margin-bottom: 16px; }
+    .finish-msg { font-size: 16px; color: var(--text-sub); line-height: 1.7; margin-bottom: 24px; }
+    .finish-btn { border: none; background: var(--pink-dark); color: #fff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 14px; cursor: pointer; transition: all 0.2s; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.25); }
+    .finish-btn:hover { background: #b44668; transform: translateY(-1px); }
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-header">
+      <div>
+        <div class="brand-title">🌸 N2読解問題55+ — 問題II 中文 (Trung văn)</div>
+        <div class="brand-sub">Bài 13–14 (Hoàn tất phần Trung văn) • 6 câu hỏi trắc nghiệm</div>
+      </div>
+      <div class="toolbar">
+        <button class="tool-btn" onclick="changeFont(-1)" title="Giảm cỡ chữ">A-</button>
+        <button class="tool-btn" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+        <button class="tool-btn" onclick="resetCurrent()">Làm lại ↻</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs" id="navTabs"></div>
+    <div id="lessonContent"></div>
+
+    <div id="finishScreen" class="finish-screen">
+      <div class="finish-icon">🎉🌸🏆🌸🎉</div>
+      <div class="finish-title">Chúc mừng bạn đã hoàn thành!</div>
+      <div class="finish-score" id="finalScoreText">Kết quả: 0 / 6 câu đúng</div>
+      <p class="finish-msg">
+        Bạn đã hoàn thành <strong>問題II — Bài 13–14</strong> và khép lại trọn vẹn 14 bài phần <strong>Trung văn (中文)</strong> của sách <em>N2読解問題55+</em>!<br />
+        Tiếp tục sang <strong>問題III — Hiểu tổng hợp (統合理解)</strong> nhé! 🌸
+      </p>
+      <button class="finish-btn" onclick="restartAll()">Luyện tập lại từ đầu ↻</button>
+    </div>
+
+    <div class="footer-nav">
+      <button class="nav-step-btn" id="prevBtn" onclick="goStep(-1)">← Bài trước</button>
+      <button class="nav-step-btn" id="nextBtn" onclick="goStep(1)">Bài tiếp theo →</button>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+  {
+    "id": 13,
+    "title": "問題13 (Bài 13)",
+    "source": "Dokkai Mondai 55+ N2 — 問題II (trang 44–45)",
+    "docType": "Trung văn (中文)",
+    "paragraphs": [
+      {
+        "jp": "2010年の出版物の推定販売金額は約1兆8700億円、前年より3.1%減少、1998年から連続のマイナス成長となった。推定売上げが1兆円を超えたのが1976年、2兆円を超えたのが1989年だから、その約10年後から減少し始めているわけだ。書籍は1996年、雑誌は1997年にそれぞれピークを迎えている。また景気後退の影響で2009年には57の出版社が倒産している。",
+        "vi": "Doanh thu bán hàng ước tính của các ấn phẩm xuất bản năm 2010 là khoảng 1 nghìn 870 tỷ yên, giảm 3,1% so với năm trước, đánh dấu chuỗi tăng trưởng âm liên tiếp kể từ năm 1998. Vì doanh thu ước tính vượt mốc 1 nghìn tỷ yên vào năm 1976 và vượt 2 nghìn tỷ yên vào năm 1989, nên có thể thấy doanh thu đã bắt đầu sụt giảm khoảng 10 năm sau đó. Sách đạt đỉnh vào năm 1996, còn tạp chí đạt đỉnh vào năm 1997. Ngoài ra do ảnh hưởng của suy thoái kinh tế, năm 2009 đã có 57 nhà xuất bản phá sản."
+      },
+      {
+        "jp": "ニュースをコンピューターや携帯電話で読むようになってきた。新聞より速いし、ほとんどお金もかからない。最近（注1）携帯小説が注目されていて、中には100万もの小説を集めている携帯サイトもある。人気小説は本や映画になったりするので出版界も無視できない。",
+        "vi": "Người ta đã bắt đầu đọc tin tức trên máy tính hoặc điện thoại di động. Cách này nhanh hơn báo giấy và hầu như chẳng tốn tiền. Gần đây tiểu thuyết trên điện thoại (chú 1) đang được chú ý, thậm chí có trang web di động tập hợp tới 1 triệu tác phẩm tiểu thuyết. Vì các tiểu thuyết nổi tiếng có thể được in thành sách hoặc dựng thành phim nên giới xuất bản cũng không thể làm ngơ."
+      },
+      {
+        "jp": "2010年の携帯電話やパソコン上で読む書籍（雑誌を除く）市場は推計650億円だったが、数年後には3千億円になると予想されている。このような状況下で電気製品会社が多くの電子書籍が読める装置を売り出すのは当然だ。2010年はその契機として歴史上に残るかもしれない。わずか6ミリの電子書籍装置も売り出された。ただ本を読むだけでなく新聞も読め、メールもでき、ネットから（注2）動画も下ろせる携帯電話に似た機能をつけてあるから、ビジネスマンにも受け入れられやすい。アメリカでは電子書籍は印刷した本の3分の1ぐらいの値段だから、とても買いやすいそうだ。同じように世界中に広まっていくのは時間の問題かもしれない。",
+        "vi": "Thị trường sách đọc trên điện thoại di động hay máy tính (không tính tạp chí) năm 2010 ước tính đạt 65 tỷ yên, nhưng được dự đoán sẽ lên tới 300 tỷ yên trong vài năm tới. Trong bối cảnh đó, việc các hãng điện tử tung ra thiết bị đọc được nhiều sách điện tử là điều đương nhiên. Năm 2010 có thể sẽ đi vào lịch sử như một bước ngoặt cho điều này. Thậm chí thiết bị đọc sách điện tử dày chỉ 6 mm cũng đã được bán ra. Không chỉ để đọc sách mà còn đọc được báo, gửi email và tải video (chú 2) từ mạng giống như chức năng điện thoại di động nên rất dễ được giới doanh nhân đón nhận. Ở Mỹ, sách điện tử có giá khoảng 1/3 so với sách in nên nghe nói rất dễ mua. Việc nó lan rộng khắp thế giới theo cách tương tự có lẽ chỉ còn là vấn đề thời gian."
+      }
+    ],
+    "notes": [
+      "（注1）携帯小説：携帯電話を使って書いたり読まれたりする小説 (tiểu thuyết được viết hoặc đọc trên điện thoại di động)",
+      "（注2）動画：映画・アニメ・ビデオカメラなどで撮影した映像 (video, phim ảnh)"
+    ],
+    "questions": [
+      {
+        "q": "問1 出版業界はどう変化してきたか。",
+        "q_vi": "Câu 1: Ngành xuất bản đã thay đổi như thế nào?",
+        "options": [
+          "1990年代前半から出版売上げが減り続けている。",
+          "2010年には50以上の出版社がつぶれている。",
+          "本の売り上げは2兆円を超えてから年々売上げが減少している。",
+          "本も雑誌も同じ年に売上げが頂点に達している。"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án 2 đúng:</strong> Theo đoạn 1, năm 2009 đã có <strong>57 nhà xuất bản phá sản</strong> (57の出版社が倒産している) do suy thoái kinh tế (khớp với đáp án gốc 13-1-2).<br/>• 1 sai: Giảm liên tiếp từ năm 1998 (cuối thập niên 1990).<br/>• 3 sai: Vượt 2 nghìn tỷ yên năm 1989, khoảng 10 năm sau (1998) mới bắt đầu giảm.<br/>• 4 sai: Sách đạt đỉnh năm 1996, tạp chí đạt đỉnh năm 1997."
+      },
+      {
+        "q": "問2 携帯小説について述べているのはどれか。",
+        "q_vi": "Câu 2: Câu nào nêu đúng về tiểu thuyết trên điện thoại?",
+        "options": [
+          "携帯小説も出版されるようになった。",
+          "携帯小説ばかりが売れている。",
+          "携帯小説は必ず売れるので出版しやすい。",
+          "現在100万冊の携帯小説が読まれている。"
+        ],
+        "correctIndex": 0,
+        "explanation": "<strong>Đáp án 1 đúng:</strong> Đoạn 2 ghi rõ: <strong>「人気小説は本や映画になったりするので出版界も無視できない。」</strong> (Các tiểu thuyết nổi tiếng cũng được in thành sách hoặc làm phim)."
+      },
+      {
+        "q": "問3 2010年はどうして歴史に残るかもしれないのか。",
+        "q_vi": "Câu 3: Tại sao năm 2010 có thể sẽ đi vào lịch sử?",
+        "options": [
+          "普通の本が売れなくなったから",
+          "電子書籍装置が安くなったから",
+          "いろいろな電子書籍装置が売り出されたから",
+          "ビジネスマン用の新製品が売り出されたから"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng:</strong> Đoạn 3 viết rõ: <strong>「電気製品会社が多くの電子書籍が読める装置を売り出すのは当然だ。2010年はその契機として歴史上に残るかもしれない。」</strong> (Nhiều thiết bị đọc sách điện tử được các hãng tung ra bán)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "推定",
+        "hira": "すいてい",
+        "hv": "SUY ĐỊNH",
+        "meaning": "ước tính, suy đoán"
+      },
+      {
+        "word": "ピーク",
+        "hira": "ピーク",
+        "hv": "",
+        "meaning": "đỉnh cao, mức cao nhất"
+      },
+      {
+        "word": "景気後退",
+        "hira": "けいきこうたい",
+        "hv": "CẢNH KHÍ HẬU THOÁI",
+        "meaning": "suy thoái kinh tế"
+      },
+      {
+        "word": "倒産する",
+        "hira": "とうさんする",
+        "hv": "ĐẢO SẢN",
+        "meaning": "phá sản"
+      },
+      {
+        "word": "無視する",
+        "hira": "むしする",
+        "hv": "VÔ THỊ",
+        "meaning": "làm ngơ, phớt lờ"
+      },
+      {
+        "word": "契機",
+        "hira": "けいき",
+        "hv": "KHẾ CƠ",
+        "meaning": "bước ngoặt, cơ hội, dấu mốc"
+      },
+      {
+        "word": "動画",
+        "hira": "どうが",
+        "hv": "ĐỘNG HỌA",
+        "meaning": "video, hình ảnh động"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "問題14 (Bài 14)",
+    "source": "Dokkai Mondai 55+ N2 — 問題II (trang 46–47)",
+    "docType": "Trung văn (中文)",
+    "paragraphs": [
+      {
+        "jp": "カラスほど嫌われている鳥はないだろう。確か童話にこんな話があった。好きな色にしてもいいと言われた鳥たちはそれぞれ直ぐに自分の色を決めたが、欲張りなカラスは決められなかった。この色がいいあの色がいいと塗っているうちにとうとう黒くなってしまったという話だった。色を混ぜたら最後には黒くなると知っていたから、カラスって馬鹿だなと思った。カラスは黒いとばかり思っていたからロシアで黒と灰色の2色のカラスを見て驚いた。ちょっと可愛らしいとさえ思った。そのときやっぱり黒い色が悪い印象を与えているのかもしれないと思った。",
+        "vi": "Có lẽ chẳng có loài chim nào bị ghét như quạ. Hình như trong truyện cổ tích có câu chuyện thế này: khi được bảo muốn màu gì cũng được, các loài chim đều chọn ngay màu của mình, riêng con quạ tham lam mãi không quyết định được. Cứ tô màu này rồi lại màu kia, cuối cùng nó biến thành màu đen. Vì biết trộn nhiều màu sẽ ra màu đen nên tôi thấy con quạ thật ngốc. Tôi cứ đinh ninh quạ phải đen tuyền, nên khi thấy những con quạ hai màu đen và xám ở Nga tôi đã rất ngạc nhiên, thậm chí còn thấy hơi dễ thương nữa. Lúc đó tôi nghĩ quả nhiên chính màu đen có lẽ đang tạo ra ấn tượng xấu."
+      },
+      {
+        "jp": "カラスが嫌われているのは人間にとって都合が悪いことばかりするからだ。都会では餌を求めてゴミを散らかし、農村では餌にするわけでもないのに作物を畑から抜いたりする。線路に石を置くこともよく知られている。事故になるかもしれないから大変困ったことだ。また子供を守るために人間を攻撃することもあって危険だ。",
+        "vi": "Quạ bị ghét là vì chúng toàn làm những chuyện bất tiện cho con người. Ở thành thị chúng bới rác tìm mồi, ở nông thôn chẳng phải để ăn mà vẫn nhổ cây trồng khỏi ruộng. Chuyện chúng đặt đá lên đường ray cũng rất nổi tiếng — dễ gây tai nạn nên thật rắc rối. Ngoài ra để bảo vệ con non chúng còn tấn công con người rất nguy hiểm."
+      },
+      {
+        "jp": "よく留学生が東京はカラスだらけだと言う。確かにほかの都市よりカラスが多いと思う。店から出るゴミが多いので餌に困らないからだ。東京はカラスが増えすぎて困っている。夜、巣に戻ってくるたくさんのカラスを見るとどれだけ増え続けるのかと恐ろしくなることがある。実際にはカラスはとても賢く可愛らしい鳥だと研究者たちは言うが、当分一般の人の考えは変わらないだろう。",
+        "vi": "Lưu học sinh rất hay nói Tokyo toàn là quạ. Quả thực tôi thấy quạ ở đây nhiều hơn các thành phố khác. Là vì rác thải từ các cửa hàng nhiều nên chúng không thiếu thức ăn. Tokyo đang đau đầu vì số lượng quạ tăng quá mức. Ban đêm nhìn đàn quạ đông đúc bay về tổ, đôi khi tôi thấy rùng mình không biết chúng sẽ còn tăng đến mức nào. Các nhà nghiên cứu nói thực ra quạ là loài chim rất thông minh và dễ thương, nhưng trước mắt suy nghĩ của người dân bình thường có lẽ vẫn chưa thể thay đổi được."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 カラスはどんなことをしているか。",
+        "q_vi": "Câu 1: Loài quạ đang làm những việc gì?",
+        "options": [
+          "人間が嫌だと思うことだけしかしない。",
+          "子供を見ると攻撃してくる。",
+          "ゴミの中の餌を探している。",
+          "食べるために野菜などを引き抜いている。"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng:</strong> Đoạn 2 viết rõ: <strong>「都会では餌を求めてゴミを散らかし」</strong> (ở thành thị chúng bới rác để tìm thức ăn).<br/>• 2 sai: Tấn công con người để bảo vệ <em>con của chúng</em> (子供を守るため), không phải cứ thấy trẻ con là tấn công.<br/>• 4 sai: Nhổ cây trồng chứ <em>không phải để ăn</em> (餌にするわけでもないのに)."
+      },
+      {
+        "q": "問2 著者のカラスに対する考えと違うのはどれか。",
+        "q_vi": "Câu 2: Điều nào KHÁC với suy nghĩ của tác giả về loài quạ?",
+        "options": [
+          "ロシアのカラスはちょっとかわいい。",
+          "カラスが増え続けるのは困る。",
+          "実際はいい鳥だと聞いても好きになれない。",
+          "黒くなければ好かれる鳥だ。"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Tác giả chỉ nói màu đen <em>có lẽ</em> tạo ấn tượng xấu (悪い印象を与えているのかもしれない), chứ không khẳng định 'nếu không đen thì sẽ được yêu thích' — vì quạ còn gây ra rất nhiều phiền toái cho con người."
+      },
+      {
+        "q": "問3 本文の内容と合っているのはどれか。",
+        "q_vi": "Câu 3: Nội dung nào khớp với bài văn?",
+        "options": [
+          "普通の人にはカラスは賢く可愛らしい鳥だと思えないだろう。",
+          "カラスの食べ物はゴミである。",
+          "カラスが可愛いという人は学者以外にはいない。",
+          "カラスがよく書かれている本はない。"
+        ],
+        "correctIndex": 0,
+        "explanation": "<strong>Đáp án 1 đúng:</strong> Câu cuối bài khẳng định: <strong>「実際にはカラスはとても賢く可愛らしい鳥だと研究者たちは言うが、当分一般の人の考えは変わらないだろう。」</strong> (Người bình thường trước mắt vẫn khó nghĩ quạ là loài chim thông minh và dễ thương)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "欲張りな",
+        "hira": "よくばりな",
+        "hv": "DỤC TRƯƠNG",
+        "meaning": "tham lam"
+      },
+      {
+        "word": "灰色",
+        "hira": "はいいろ",
+        "hv": "HÔI SẮC",
+        "meaning": "màu xám"
+      },
+      {
+        "word": "都合が悪い",
+        "hira": "つごうがわるい",
+        "hv": "ĐÔ HỢP ÁC",
+        "meaning": "bất tiện, không thuận lợi"
+      },
+      {
+        "word": "散らかす",
+        "hira": "ちらかす",
+        "hv": "TÁN",
+        "meaning": "bới tung, làm bừa bộn"
+      },
+      {
+        "word": "攻撃する",
+        "hira": "こうげきする",
+        "hv": "CÔNG KÍCH",
+        "meaning": "tấn công"
+      },
+      {
+        "word": "賢い",
+        "hira": "かしこい",
+        "hv": "HIỀN",
+        "meaning": "thông minh, khôn ngoan"
+      },
+      {
+        "word": "当分",
+        "hira": "とうぶん",
+        "hv": "ĐƯƠNG PHÂN",
+        "meaning": "trước mắt, trong thời gian tới"
+      }
+    ]
+  }
+];
+    let currentIdx = 0;
+    let fontSize = 18;
+    let showTrans = false;
+    let showExp = false;
+    let showVocab = false;
+    let selectedMap = {};
+    let isFinished = false;
+
+    function createPetals() {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const s = Math.random() * 10 + 8;
+        p.style.width = s + 'px';
+        p.style.height = (s * 0.72) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        document.body.appendChild(p);
+      }
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.max(15, Math.min(26, fontSize + delta));
+      document.documentElement.style.setProperty('--reading-size', fontSize + 'px');
+    }
+
+    function selectExercise(idx) {
+      isFinished = false; currentIdx = idx; showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function goStep(dir) {
+      if (isFinished && dir === -1) { selectExercise(data.length - 1); return; }
+      const next = currentIdx + dir;
+      if (next >= 0 && next < data.length) { selectExercise(next); }
+      else if (next === data.length && dir === 1) { showFinishScreen(); }
+    }
+
+    function showFinishScreen() {
+      isFinished = true;
+      let totalQ = 0; let correctCount = 0;
+      data.forEach((p, pIdx) => {
+        p.questions.forEach((q, qIdx) => {
+          totalQ++;
+          if (selectedMap[`${pIdx}-${qIdx}`] === q.correctIndex) correctCount++;
+        });
+      });
+      const percent = Math.round((correctCount / totalQ) * 100);
+      document.getElementById('finalScoreText').textContent = `Kết quả: ${correctCount} / ${totalQ} câu đúng (${percent}%)`;
+      document.getElementById('lessonContent').classList.add('hidden');
+      document.getElementById('finishScreen').classList.add('show');
+      document.getElementById('prevBtn').disabled = false;
+      document.getElementById('prevBtn').textContent = '← Xem lại bài cuối';
+      document.getElementById('nextBtn').style.display = 'none';
+      renderTabs();
+    }
+
+    function restartAll() { selectedMap = {}; selectExercise(0); }
+
+    function resetCurrent() {
+      data[currentIdx].questions.forEach((_, qIdx) => { delete selectedMap[`${currentIdx}-${qIdx}`]; });
+      showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function pickOption(qIdx, optIdx) { selectedMap[`${currentIdx}-${qIdx}`] = optIdx; render(); }
+
+    function togglePanel(type) {
+      if (type === 'trans') showTrans = !showTrans;
+      if (type === 'exp') showExp = !showExp;
+      if (type === 'vocab') showVocab = !showVocab;
+      render();
+    }
+
+    function renderTabs() {
+      document.getElementById('navTabs').innerHTML = data.map((item, idx) => `
+        <button class="tab-btn ${(!isFinished && idx === currentIdx) ? 'active' : ''}" onclick="selectExercise(${idx})">
+          ${item.title}
+        </button>
+      `).join('');
+    }
+
+    function render() {
+      renderTabs();
+      const item = data[currentIdx];
+
+      const paragraphsHtml = item.paragraphs.map(p => `
+        <div class="paragraph-block">
+          <div class="jp-text">${p.jp}</div>
+          <div class="vi-trans ${showTrans ? 'show' : ''}"><strong>Dịch:</strong> ${p.vi}</div>
+        </div>
+      `).join('');
+
+      const notesHtml = item.notes && item.notes.length
+        ? `<div class="notes-box">${item.notes.map(n => `<div>${n}</div>`).join('')}</div>`
+        : '';
+
+      const questionsHtml = item.questions.map((qObj, qIdx) => {
+        const key = `${currentIdx}-${qIdx}`;
+        const chosen = selectedMap[key];
+        const answered = chosen !== undefined;
+        const optsHtml = qObj.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          if (answered) {
+            if (optIdx === qObj.correctIndex) cls += ' correct';
+            else if (optIdx === chosen) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="pickOption(${qIdx}, ${optIdx})"><span class="opt-num">${optIdx + 1}</span><span>${opt}</span></button>`;
+        }).join('');
+        return `
+          <div class="question-card">
+            <div class="q-title">${qObj.q}</div>
+            <div class="q-vi ${showTrans ? 'show' : ''}">${qObj.q_vi}</div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="q-exp-box ${showExp ? 'show' : ''}"><strong>💡 Giải thích (Đáp án ${qObj.correctIndex + 1}):</strong> ${qObj.explanation}</div>
+          </div>
+        `;
+      }).join('');
+
+      const vocabRows = item.vocab.map(v => `
+        <tr><td><strong>${v.word}</strong></td><td>${v.hira}</td><td>${v.hv ? `<span class="hv-tag">${v.hv}</span>` : '—'}</td><td>${v.meaning}</td></tr>
+      `).join('');
+
+      document.getElementById('lessonContent').innerHTML = `
+        <div class="passage-card">
+          <div class="passage-meta">
+            <span class="badge">${item.docType} • ${item.title}</span>
+            <span class="source-text">${item.source}</span>
+          </div>
+          ${paragraphsHtml}
+          ${notesHtml}
+        </div>
+        <div class="action-row">
+          <button class="toggle-btn ${showTrans ? 'active' : ''}" onclick="togglePanel('trans')">🇻🇳 ${showTrans ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}</button>
+          <button class="toggle-btn ${showExp ? 'active' : ''}" onclick="togglePanel('exp')">💡 ${showExp ? 'Ẩn giải thích đáp án' : 'Xem giải thích đáp án'}</button>
+          <button class="toggle-btn ${showVocab ? 'active' : ''}" onclick="togglePanel('vocab')">📚 ${showVocab ? 'Ẩn từ vựng mới' : 'Tra từ vựng mới'}</button>
+        </div>
+        ${questionsHtml}
+        <div class="panel ${showVocab ? 'show' : ''}">
+          <div class="panel-title">📚 Từ vựng mới cần lưu ý</div>
+          <table class="vocab-table">
+            <thead><tr><th>Từ vựng</th><th>Cách đọc</th><th>Hán Việt</th><th>Nghĩa tiếng Việt</th></tr></thead>
+            <tbody>${vocabRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('lessonContent').classList.remove('hidden');
+      document.getElementById('finishScreen').classList.remove('show');
+      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      document.getElementById('prevBtn').textContent = '← Bài trước';
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.disabled = false;
+      nextBtn.textContent = currentIdx === data.length - 1 ? 'Hoàn thành & xem kết quả 🎉' : 'Bài tiếp theo →';
+    }
+
+    createPetals();
+    render();
+  </script>
+</body>
+</html>
